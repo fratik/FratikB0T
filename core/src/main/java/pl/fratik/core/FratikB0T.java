@@ -21,7 +21,6 @@ import com.google.common.eventbus.AsyncEventBus;
 import com.google.common.util.concurrent.ServiceManager;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.sedmelluq.discord.lavaplayer.jdaudp.NativeAudioSendFactory;
 import io.sentry.Sentry;
 import lombok.Getter;
 import net.dv8tion.jda.api.JDA;
@@ -148,7 +147,6 @@ class FratikB0T {
                 builder.setShardsTotal(count);
                 builder.setShards(min, max);
                 builder.setEnableShutdownHook(false);
-                builder.setAudioSendFactory(new NativeAudioSendFactory());
                 builder.setAutoReconnect(true);
                 try {
                     builder.setChunkingFilter(ChunkingFilter.include(Long.parseLong(Ustawienia.instance.botGuild)));
